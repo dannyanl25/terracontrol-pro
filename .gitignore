@@ -1,0 +1,12 @@
+.env
+.env.*
+backend/terracontrol.db
+backend/venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.sqlite
+*.sqlite3
+node_modules/
+.DS_Store

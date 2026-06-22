@@ -1,0 +1,183 @@
+:root {
+  --tc-tutorial-bg: rgba(10, 18, 32, 0.68);
+  --tc-tutorial-panel: #ffffff;
+  --tc-tutorial-text: #0f172a;
+  --tc-tutorial-muted: #64748b;
+  --tc-tutorial-border: rgba(27, 58, 92, 0.16);
+  --tc-tutorial-accent: #1b3a5c;
+  --tc-tutorial-accent-soft: #e6eef8;
+  --tc-tutorial-shadow: 0 24px 70px rgba(15, 23, 42, 0.24);
+}
+
+#tc-tutorial-launcher {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 5000;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #1b3a5c 0%, #2563eb 100%);
+  color: #fff;
+  font: 600 14px/1.1 system-ui, -apple-system, Segoe UI, sans-serif;
+  box-shadow: var(--tc-tutorial-shadow);
+  cursor: pointer;
+}
+
+#tc-tutorial-launcher:hover {
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+}
+
+#tc-tutorial-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 4998;
+  background: var(--tc-tutorial-bg);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+#tc-tutorial-overlay[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#tc-tutorial-panel {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  width: min(420px, calc(100vw - 36px));
+  z-index: 5001;
+  background: var(--tc-tutorial-panel);
+  color: var(--tc-tutorial-text);
+  border: 1px solid var(--tc-tutorial-border);
+  border-radius: 20px;
+  box-shadow: var(--tc-tutorial-shadow);
+  padding: 18px;
+  transform: translateY(16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+#tc-tutorial-panel[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+#tc-tutorial-panel h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+#tc-tutorial-panel p {
+  margin: 0;
+  color: var(--tc-tutorial-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+#tc-tutorial-panel .tc-tutorial-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 10px;
+  color: var(--tc-tutorial-muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+#tc-tutorial-panel .tc-tutorial-body {
+  margin: 10px 0 16px;
+  padding: 14px;
+  background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
+  border: 1px solid #dbe7f5;
+  border-radius: 16px;
+}
+
+#tc-tutorial-panel .tc-tutorial-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+#tc-tutorial-panel .tc-tutorial-actions .left,
+#tc-tutorial-panel .tc-tutorial-actions .right {
+  display: flex;
+  gap: 10px;
+}
+
+#tc-tutorial-panel button {
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font: 600 14px/1 system-ui, -apple-system, Segoe UI, sans-serif;
+}
+
+#tc-tutorial-panel .primary {
+  background: var(--tc-tutorial-accent);
+  color: #fff;
+}
+
+#tc-tutorial-panel .secondary {
+  background: var(--tc-tutorial-accent-soft);
+  color: var(--tc-tutorial-accent);
+}
+
+#tc-tutorial-panel .ghost {
+  background: transparent;
+  color: var(--tc-tutorial-muted);
+  padding-inline: 8px;
+}
+
+.tc-tutorial-highlight {
+  position: relative !important;
+  z-index: 5002 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16), 0 12px 24px rgba(37, 99, 235, 0.12) !important;
+  outline: 2px solid rgba(37, 99, 235, 0.88) !important;
+  outline-offset: 2px !important;
+}
+
+.tc-tutorial-floating-note {
+  position: fixed;
+  z-index: 5002;
+  min-width: 240px;
+  max-width: 320px;
+  background: #fff;
+  color: var(--tc-tutorial-text);
+  border: 1px solid var(--tc-tutorial-border);
+  border-radius: 16px;
+  box-shadow: var(--tc-tutorial-shadow);
+  padding: 12px 14px;
+  font: 500 13px/1.45 system-ui, -apple-system, Segoe UI, sans-serif;
+}
+
+.tc-tutorial-floating-note strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--tc-tutorial-accent);
+}
+
+@media (max-width: 640px) {
+  #tc-tutorial-panel {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    bottom: 12px;
+  }
+
+  #tc-tutorial-launcher {
+    right: 12px;
+    bottom: 12px;
+  }
+}
