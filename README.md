@@ -69,7 +69,7 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
-La base de datos queda guardada en el volumen `terracontrol-data`, así que no se pierde al reiniciar el contenedor.
+La base de datos local queda guardada en SQLite cuando corres la app fuera de Render. En Render, la persistencia la maneja PostgreSQL.
 
 ### Opción plataforma web
 
@@ -77,13 +77,11 @@ Si tu plataforma acepta un `Procfile`, usa el proceso `web` incluido en la raíz
 
 ### Opción Render
 
-Render puede desplegar este proyecto como servicio `docker` usando el archivo `render.yaml`.
+Render puede desplegar este proyecto con Docker usando el archivo `render.yaml` y crear la base PostgreSQL asociada automáticamente.
 
-Si usas PostgreSQL externo gratis, crea primero la base en un proveedor como Neon o Supabase y pega su `DATABASE_URL` en Render.
-
-Con PostgreSQL ya no necesitas disco persistente para los datos de negocio.
+Con PostgreSQL en Render ya no necesitas disco persistente para los datos de negocio.
 
 ## Tecnologías
 
-- **Backend**: Python + FastAPI + SQLite
+- **Backend**: Python + FastAPI + SQLite local / PostgreSQL en Render
 - **Frontend**: React + TypeScript + Vite (pre-compilado)

@@ -1,11 +1,18 @@
 services:
   - type: web
     name: terracontrol-pro
-    env: docker
+    runtime: docker
     plan: starter
     autoDeploy: true
     healthCheckPath: /api/health
     envVars:
       - key: PORT
         value: 8000
-      # Define DATABASE_URL in the Render dashboard or via blueprint variables.
+      - key: DATABASE_URL
+        fromDatabase:
+          name: terracontrol-pro-db
+          property: connectionString
+
+databases:
+  - name: terracontrol-pro-db
+    plan: basic-256mb
