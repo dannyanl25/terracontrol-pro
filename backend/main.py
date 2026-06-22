@@ -236,7 +236,7 @@ def logout(_tok=Depends(auth), db=Depends(get_db)):
     db.commit()
     return {"ok": True}
 
-@app.get("/api/health")
+@app.api_route("/api/health", methods=["GET", "HEAD"])
 def health():
     return {"ok": True}
 
